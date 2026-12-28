@@ -1,0 +1,48 @@
+{
+ "params": {
+  "lift_deg": 0.0,
+  "elbow_deg": 0.0,
+  "rx_deg": 1.40452,
+  "ry_deg": 10.99189,
+  "rz_deg": -7.90537,
+  "tx_mm": 22.1838,
+  "ty_mm": 8.77199,
+  "tz_mm": 6.60308,
+  "log_f": 0.00685,
+  "k1": 0.12692
+ },
+ "f_px": 644.4,
+ "f0_px": 640.0,
+ "roll_deg": 180.0,
+ "frame_size": [
+  960,
+  600
+ ],
+ "report": {
+  "pairs": 2612,
+  "views": 215,
+  "sampson_px_before": 9.15,
+  "sampson_px_after": [
+   1.55,
+   7.82
+  ],
+  "view_refine_px_after": 0.72,
+  "table": {
+   "tilt_deg": 0.95,
+   "z_mm": 3.1,
+   "rms_mm": 1.31,
+   "inlier": 0.545
+  },
+  "time_offset": {
+   "moving_views": 215,
+   "pairs": 1539,
+   "rate_deg_s": 26.8,
+   "px_before": 11.59,
+   "px_after": 10.09,
+   "dt_ms": -30.0,
+   "shift_deg": 0.8
+  },
+  "tip_constraint": "막대 끝 픽셀(reality/tool_view.json)을 함께 맞춤"
+ },
+ "source": "2026-12-12 막대 끝단으로 바꾸며 카메라를 옮긴 뒤(ADR 0034) 둘러보기 연속 녹화 scan-spider-1-20261212-214747-rec-top의 영상 215시점(reality/video_scan.py)으로 다시 맞춘 장착 값(ADR 0035). 앞 값(레이저 시절 카메라 자리)은 git 기록에 있다"
+}

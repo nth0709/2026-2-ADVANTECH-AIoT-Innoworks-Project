@@ -1,0 +1,55 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "cmd-approve",
+  "title": "CmdApprove",
+  "description": "지금 제안 경로로 용접 시작. proposed에서만 받는다. 웹→서버, QoS 1, retained 금지. 토픽: innoworks/{site}/{cell}/cmd/approve",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "v",
+    "ts",
+    "cmd_id",
+    "operator",
+    "task_id"
+  ],
+  "properties": {
+    "v": {
+      "const": 1
+    },
+    "ts": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "epoch ms"
+    },
+    "cmd_id": {
+      "type": "string",
+      "minLength": 8,
+      "description": "웹이 만든 명령 id(uuid). 거부 알람이 이 값을 돌려준다"
+    },
+    "operator": {
+      "type": "string",
+      "minLength": 1,
+      "description": "운영자 id(로그인 전에는 브라우저마다 만든 값)"
+    },
+    "task_id": {
+      "type": "string",
+      "description": "명령 대상 작업(서버가 발급한 task_id)"
+    },
+    "corner": {
+      "type": "string",
+      "pattern": "^[A-Z][A-Z0-9]?$",
+      "description": "용접할 코너(task/proposal.corners의 id, ADR 0044). 제안에 corners가 있으면 corner나 corners 하나를 싣는다"
+    },
+    "corners": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[A-Z][A-Z0-9]?$"
+      },
+      "minItems": 1,
+      "maxItems": 64,
+      "uniqueItems": true,
+      "description": "여러 코너를 이 순서대로 이어서 용접한다(ADR 0046). 모두 용접할 수 있는(ready) 코너여야 한다. corner와 함께 오면 corners를 따른다"
+    }
+  }
+}

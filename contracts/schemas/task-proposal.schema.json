@@ -1,0 +1,178 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "task-proposal",
+  "title": "TaskProposal",
+  "description": "innoworks/{site}/{cell}/task/proposal. 서버→웹, QoS 1, retained. AI가 제안한 용접 경로.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "v",
+    "ts",
+    "task_id",
+    "path"
+  ],
+  "properties": {
+    "v": {
+      "const": 1
+    },
+    "ts": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "task_id": {
+      "type": "string"
+    },
+    "surface": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+      "description": "경로가 놓인 site-config surfaces의 id. 이동 로봇은 꼭 적는다. 없으면 셀의 작업판(고정 로봇)"
+    },
+    "path": {
+      "type": "array",
+      "description": "면 좌표(mm) 점 배열, 시작 → 끝. surface가 있으면 그 면, 없으면 셀의 작업판",
+      "minItems": 2,
+      "items": {
+        "type": "array",
+        "items": {
+          "type": "number"
+        },
+        "minItems": 2,
+        "maxItems": 2
+      }
+    },
+    "confidence": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "frame_id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "경로를 그린 카메라 프레임(/frames/{frame_id}). 패널이 영상 위에 path_px를 그린다"
+    },
+    "frame_size": {
+      "type": "array",
+      "items": {
+        "type": "integer",
+        "exclusiveMinimum": 0
+      },
+      "minItems": 2,
+      "maxItems": 2,
+      "description": "원본 프레임 [너비, 높이] 픽셀"
+    },
+    "path_px": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+        "type": "array",
+        "items": {
+          "type": "number",
+          "minimum": 0
+        },
+        "minItems": 2,
+        "maxItems": 2
+      },
+      "description": "원본 프레임 픽셀 [x, y] 점 배열, 시작 → 끝"
+    },
+    "live_overlay": {
+      "type": "boolean",
+      "description": "false면 카메라가 로봇 팔에 달려 함께 움직인다. 실행 중(running·paused·estopped) 영상 위에는 path_px를 그리지 않는다. 없으면 true"
+    },
+    "joint": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "candidates"
+      ],
+      "description": "프레임 연결부 작업(ADR 0043): 후보 연결부 가운데 AI가 고른 것. 화면이 지도·트윈의 그 연결부에 이름표와 용접 진행을 그린다. 연결부 id는 지도 world.frame.joints의 '<id>-top'·'<id>-bottom'의 <id>와 같은 글자",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Z]$",
+          "description": "고른 연결부(예: C)"
+        },
+        "candidates": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Z]$"
+          },
+          "description": "후보 연결부(예: A·B·C). id가 들어 있다"
+        },
+        "reason": {
+          "type": "string",
+          "maxLength": 120,
+          "description": "고른 까닭 한 줄(화면에 그대로 낸다)"
+        },
+        "at": {
+          "type": "string",
+          "enum": [
+            "top",
+            "bottom"
+          ],
+          "description": "연결부의 어느 마디: top 기둥 위끝(가로대와 만나는 곳) · bottom 아래(기둥·아래 가로대·다리가 만나는 모서리). 없으면 top"
+        }
+      }
+    },
+    "corners": {
+      "type": "array",
+      "maxItems": 64,
+      "description": "고를 수 있는 프레임 코너(ADR 0044, world/corners에서 찾고 가르친 경로가 있는 것). 있으면 cmd/approve에 corner를 꼭 싣는다",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "found"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[A-Z][A-Z0-9]?$"
+          },
+          "found": {
+            "type": "boolean",
+            "description": "이번 둘러보기에서 찾았다"
+          },
+          "ready": {
+            "type": "boolean",
+            "description": "가르친 경로가 있어 고를 수 있다. found가 false인데 true면 이번 지도에서 못 찾아 가르친 자리를 쓴다(ADR 0052)"
+          },
+          "score": {
+            "type": "number",
+            "minimum": 0
+          },
+          "moved_mm": {
+            "type": "number",
+            "minimum": 0
+          },
+          "node_mm": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 3,
+            "maxItems": 3
+          },
+          "path_px": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 64,
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 2,
+              "maxItems": 2
+            },
+            "description": "원본 프레임 픽셀(frame_size)"
+          }
+        }
+      }
+    }
+  }
+}

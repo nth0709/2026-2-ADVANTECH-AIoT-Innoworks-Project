@@ -1,0 +1,43 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "cmd-scan",
+  "title": "CmdScan",
+  "description": "주변 둘러보기(ADR 0019). 언제든 받는다(ADR 0049): 하던 작업은 닫고, 용접 중이면 멈추고 쉬는 자세로 돌아온 뒤 둘러본다. 긴급정지·팔 꺼짐·이미 둘러보는 중이면 CMD_REJECTED 알람. 웹→서버, QoS 1, retained 금지. 토픽: innoworks/{site}/{cell}/cmd/scan",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "v",
+    "ts",
+    "cmd_id",
+    "operator"
+  ],
+  "properties": {
+    "v": {
+      "const": 1
+    },
+    "ts": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "epoch ms"
+    },
+    "cmd_id": {
+      "type": "string",
+      "minLength": 8,
+      "description": "웹이 만든 명령 id(uuid). 거부 알람이 이 값을 돌려준다"
+    },
+    "operator": {
+      "type": "string",
+      "minLength": 1,
+      "description": "운영자 id"
+    },
+    "reason": {
+      "type": "string",
+      "description": "사람이 적은 이유(선택)"
+    },
+    "preset": {
+      "type": "string",
+      "enum": ["around", "frame_top", "zones"],
+      "description": "어디까지 둘러보나(ADR 0050). around = 하단부 59곳, frame_top = 프레임 상단부까지 78곳(주위 인지 · 사전 준비), zones = 용접 구역 확인: 3D 지도는 그대로 두고 찾아 둔 구역만 하나씩 바라본다(작업 화면, ADR 0051). 없으면 서버 기본(WELD_SCAN_PRESET)"
+    }
+  }
+}
