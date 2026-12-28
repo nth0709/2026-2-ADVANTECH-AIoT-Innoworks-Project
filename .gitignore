@@ -28,7 +28,7 @@ MUJOCO_LOG.TXT
 .claude/launch.json
 .claude/settings.local.json
 
-# 발표 판넬의 큰 출력물(44MB). build.py·img·미리보기만 올린다
+# 발표 판넬의 큰 출력물(44MB). build.py·img만 올린다
 docs/poster/panel/*.pptx
 docs/poster/panel/*.pdf
 

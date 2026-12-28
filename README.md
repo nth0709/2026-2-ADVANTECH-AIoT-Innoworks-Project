@@ -1,10 +1,12 @@
 # 2026-2 ADVANTECH AIoT Innoworks Project
 
-**사람 1명이 로봇 여러 대를 검수하는 조선소 용접 관제**
+**조선소 현장 용접 로봇 종합 관제 솔루션** · 팀 불량없조
 
 AI가 제안한 용접 경로를 사람이 3D 디지털 트윈 웹앱에서 확인·수정·승인하고, 로봇이 실행한 뒤 사람이 결과를 확인하는 용접 현장용 관제 소프트웨어다. 인하대학교 2026년 2학기 ADVANTECH AIoT Innoworks 프로젝트의 결과 코드다.
 
-![프로젝트 판넬](docs/poster/panel/미리보기.jpg)
+[![최종 포스터](docs/poster/final-poster.jpg)](docs/poster/final-poster.pdf)
+
+포스터 원본: [PDF](docs/poster/final-poster.pdf)
 
 ## 무엇을 만들었나
 
@@ -52,4 +54,6 @@ AI가 제안한 용접 경로를 사람이 3D 디지털 트윈 웹앱에서 확�
 
 ## 만든 사람
 
-팀 프로젝트의 결과물이다. 개발은 [tnlkop0411-max/AIOT_BUL](https://github.com/tnlkop0411-max/AIOT_BUL)과 [HoBooom/Work_Site_Control_SW](https://github.com/HoBooom/Work_Site_Control_SW)에서 함께 했고, 팀원별 커밋 기록은 그 저장소에 있다. 이 저장소는 2026-12-16 코드를 제출용으로 정리한 것이다.
+팀 불량없조: 김현서, 노태훈, 박승재, 최호범
+
+개발은 [tnlkop0411-max/AIOT_BUL](https://github.com/tnlkop0411-max/AIOT_BUL)과 [HoBooom/Work_Site_Control_SW](https://github.com/HoBooom/Work_Site_Control_SW)에서 함께 했고, 팀원별 커밋 기록은 그 저장소에 있다. 이 저장소는 2026-12-16 코드를 제출용으로 정리한 것이다.
